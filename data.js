@@ -29,6 +29,7 @@ const F5 = {
   _mode: null,
   async mode() {
     if (this._mode) return this._mode;
+    if (/github\.io$|netlify\.app$|vercel\.app$/.test(location.hostname) || location.protocol === "file:") return (this._mode = "static");
     try { const r = await fetch("api/cars"); this._mode = r.ok && (r.headers.get("content-type") || "").includes("json") ? "server" : "static"; }
     catch { this._mode = "static"; }
     return this._mode;
