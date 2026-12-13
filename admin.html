@@ -5,7 +5,7 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>F5 Motors | Yönetim Paneli</title>
-<link rel="icon" href="/logo-mark.png">
+<link rel="icon" href="logo-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
 <style>
 :root{--red:#e3262b;--bg:#0b0b0d;--card:#141418;--card2:#1b1b21;--line:#26262e;--mut:#9a9aa6;--green:#22c55e}
@@ -56,7 +56,7 @@ form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));g
 </head>
 <body>
 <div id="login">
-  <img src="/logo-mark.png" style="width:90px;margin:0 auto">
+  <img src="logo-mark.png" style="width:90px;margin:0 auto">
   <h1>Yönetim Paneli</h1>
   <input type="password" id="pw" placeholder="Şifre">
   <button class="red" onclick="login()">Giriş</button>
@@ -64,10 +64,10 @@ form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));g
 
 <div class="wrap" id="app" hidden>
   <header>
-    <h1 style="display:flex;align-items:center;gap:.6rem"><img src="/logo-mark.png" style="height:34px"><span><b>F5</b> MOTORS · Panel</span></h1>
+    <h1 style="display:flex;align-items:center;gap:.6rem"><img src="logo-mark.png" style="height:34px"><span><b>F5</b> MOTORS · Panel</span></h1>
     <div style="display:flex;gap:.5rem;flex-wrap:wrap">
       <input type="date" id="day">
-      <a href="/" target="_blank"><button>Siteyi aç</button></a>
+      <a href="index.html" target="_blank"><button>Siteyi aç</button></a>
       <button onclick="sessionStorage.clear();location.reload()">Çıkış</button>
     </div>
   </header>
@@ -147,14 +147,13 @@ form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));g
   </section>
 </div>
 
-<script src="/data.js"></script>
+<script src="data.js"></script>
 <script>
 const $ = s => document.querySelector(s);
 const H = () => F5.auth();
 let S = {}, T = [], CARS = [], tab = "genel";
 async function login() {
-  const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pw: $("#pw").value }) });
-  if (r.ok) { sessionStorage.f5 = (await r.json()).token; start(); } else alert("Hatalı şifre");
+  try { sessionStorage.f5 = (await F5.api("POST", "login", { pw: $("#pw").value })).token; start(); } catch { alert("Hatalı şifre"); }
 }
 $("#pw").onkeydown = e => e.key === "Enter" && login();
 if (sessionStorage.f5) start();
@@ -174,7 +173,7 @@ const tel = t => String(t).replace(/\D/g, "").replace(/^0/, "90");
 
 async function draw() {
   try {
-    [S, T] = await Promise.all([F5.stats(), fetch("/api/talepler", { headers: H() }).then(r => { if (!r.ok) throw 0; return r.json(); })]);
+    [S, T] = await Promise.all([F5.stats(), F5.api("GET", "talepler")]);
   } catch { sessionStorage.clear(); return location.reload(); }
   CARS = await F5.cars();
   const n = T.filter(t => t.durum === "yeni").length; $("#newN").hidden = !n; $("#newN").textContent = n;
@@ -200,13 +199,13 @@ function drawReq() {
   const list = T.filter(t => (!$("#fTur").value || t.tur === $("#fTur").value) && (!$("#fDur").value || t.durum === $("#fDur").value));
   $("#req").innerHTML = list.map(t => {
     const c = CARS.find(x => x.id === t.aracId);
-    const msg = encodeURIComponent(t.tur === "alarm" && c ? `Merhaba ${t.ad}, F5 Motors'tan yazıyoruz. Takip ettiğiniz ${F5.title(c)} aracının fiyatı ${F5.tl(c.fiyat)} oldu. ${location.origin}${F5.slug(c)}` : `Merhaba ${t.ad}, F5 Motors'tan yazıyoruz. ${TUR[t.tur]} talebiniz için size ulaşıyoruz.`);
+    const msg = encodeURIComponent(t.tur === "alarm" && c ? `Merhaba ${t.ad}, F5 Motors'tan yazıyoruz. Takip ettiğiniz ${F5.title(c)} aracının fiyatı ${F5.tl(c.fiyat)} oldu. ${new URL(F5.slug(c), location.href).href}` : `Merhaba ${t.ad}, F5 Motors'tan yazıyoruz. ${TUR[t.tur]} talebiniz için size ulaşıyoruz.`);
     return `<div class="rq">
       <div>
         <span class="tag t-${t.tur}">${TUR[t.tur]}</span> <b>${esc(t.ad)}</b> · <a href="tel:${esc(t.tel)}">${esc(t.tel)}</a>
         <small style="color:var(--mut)"> · ${new Date(t.tarih).toLocaleString("tr-TR")}</small> · <b class="st-${t.durum}">${t.durum}</b>
         <dl>${Object.entries(t.veri || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
-        ${t.fotolar?.length ? `<div class="ph">${t.fotolar.map(f => `<a href="/${f}" target="_blank"><img src="/${f}" alt=""></a>`).join("")}</div>` : ""}
+        ${t.fotolar?.length ? `<div class="ph">${t.fotolar.map(f => `<a href="${f}" target="_blank"><img src="${f}" alt=""></a>`).join("")}</div>` : ""}
       </div>
       <div class="act">
         <a href="https://wa.me/${tel(t.tel)}?text=${msg}" target="_blank"><button class="red sm" style="width:100%">💬 WhatsApp</button></a>
@@ -215,7 +214,7 @@ function drawReq() {
     </div>`;
   }).join("") || '<p style="color:var(--mut)">Henüz talep yok. Sitedeki "Aracını Sat", "Ön onay al" ve "Fiyatı düşünce haber ver" formlarından gelenler burada görünür.</p>';
 }
-async function setDurum(id, durum) { await fetch("/api/talepler", { method: "PATCH", headers: H(), body: JSON.stringify({ id, durum }) }); draw(); }
+async function setDurum(id, durum) { await F5.api("PATCH", "talepler", { id, durum }); draw(); }
 
 function drawList() {
   const t = S[$("#day").value] || {};
@@ -223,7 +222,7 @@ function drawList() {
   const alarmsOf = id => T.filter(x => x.tur === "alarm" && x.aracId === id && x.durum !== "tamamlandı");
   // fiyatı düşen ve alarmı olan araçlar
   const pend = CARS.filter(c => c.eskiFiyat && c.fiyat < c.eskiFiyat && alarmsOf(c.id).length);
-  $("#alarms").innerHTML = pend.map(c => `<div class="alert">🔔 <b>${F5.title(c)}</b> fiyatı ${F5.tl(c.eskiFiyat)} → ${F5.tl(c.fiyat)} düştü. Haber bekleyen ${alarmsOf(c.id).length} kişi var: ${alarmsOf(c.id).map(a => `<a href="https://wa.me/${tel(a.tel)}?text=${encodeURIComponent(`Merhaba ${a.ad}, F5 Motors'tan yazıyoruz. Takip ettiğiniz ${F5.title(c)} aracının fiyatı ${F5.tl(c.fiyat)} oldu. ${location.origin}${F5.slug(c)}`)}" target="_blank" onclick="setDurum('${a.id}','arandı')"><u>${esc(a.ad)}</u></a>`).join(", ")}</div>`).join("");
+  $("#alarms").innerHTML = pend.map(c => `<div class="alert">🔔 <b>${F5.title(c)}</b> fiyatı ${F5.tl(c.eskiFiyat)} → ${F5.tl(c.fiyat)} düştü. Haber bekleyen ${alarmsOf(c.id).length} kişi var: ${alarmsOf(c.id).map(a => `<a href="https://wa.me/${tel(a.tel)}?text=${encodeURIComponent(`Merhaba ${a.ad}, F5 Motors'tan yazıyoruz. Takip ettiğiniz ${F5.title(c)} aracının fiyatı ${F5.tl(c.fiyat)} oldu. ${new URL(F5.slug(c), location.href).href}`)}" target="_blank" onclick="setDurum('${a.id}','arandı')"><u>${esc(a.ad)}</u></a>`).join(", ")}</div>`).join("");
   $("#list").innerHTML = CARS.map(c => `<tr class="${c.satildi ? "sold-row" : ""}">
     <td><a href="${F5.slug(c)}" target="_blank"><img class="t" src="${c.img}"></a></td>
     <td><b>${c.marka}</b> ${c.model}<br><small style="color:var(--mut)">${[c.yil, c.km != null && c.km.toLocaleString("tr-TR") + " km"].filter(Boolean).join(" · ")}</small></td>

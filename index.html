@@ -5,16 +5,16 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F5 Motors | Beylikdüzü Autopia — 1990'dan Beri Güvenle</title>
 <meta name="description" content="F5 Motors: İstanbul Beylikdüzü Autopia Galericiler Sitesi'nde ikinci el araç alım satım, vade ve finansman seçenekleri.">
-<link rel="icon" href="/logo-mark.png">
+<link rel="icon" href="logo-mark.png">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 
 <header id="hdr">
   <div class="wrap nav">
-    <a href="#" class="logo"><img src="/logo-mark.png" alt="F5 Motors"><span><strong><b>F5</b> MOTORS</strong><small>SINCE 1990</small></span></a>
+    <a href="#" class="logo"><img src="logo-mark.png" alt="F5 Motors"><span><strong><b>F5</b> MOTORS</strong><small>SINCE 1990</small></span></a>
     <nav class="menu" id="menu">
       <a href="#ilanlar">İlanlar</a><a href="#vade">Vade & Kredi</a><a href="#takas">Aracını Sat</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a>
     </nav>
@@ -135,7 +135,7 @@
 
 <section id="hakkimizda">
   <div class="wrap about">
-    <div class="img reveal"><img src="/media/tiktok/7715848693559201042.jpg" alt="F5 Motors showroom, Autopia Beylikdüzü"><div class="yr">1990<small>Fırat Tuğrul tarafından kuruldu</small></div></div>
+    <div class="img reveal"><img src="media/tiktok/7715848693559201042.jpg" alt="F5 Motors showroom, Autopia Beylikdüzü"><div class="yr">1990<small>Fırat Tuğrul tarafından kuruldu</small></div></div>
     <div class="reveal">
       <span class="tag">Hakkımızda</span>
       <h2 class="title">Otomobile duyulan tutku, üç kuşaktır aynı güvenle.</h2>
@@ -200,8 +200,8 @@
   </form>
 </div></div>
 
-<script src="/data.js"></script>
-<script src="/ui.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
 <script>
 F5.track("ziyaret");
 $("#yr").textContent = new Date().getFullYear();
@@ -278,16 +278,16 @@ $("#takasForm").onsubmit = async e => {
 
 // mutlu müşteriler (teslimat videoları)
 const teslim = [["7519925569434242322", "Uygun fiyata araç sahibi oldular"], ["7519925194690071816", "Yeni araçları hayırlı olsun"], ["7519498852102065426", "Ford teslimatı"], ["7521831171597126919", "Opel teslimatı"], ["7444145637181951250", "Yeni sahiplerine hayırlı olsun"], ["7437190551411248401", "Aracınız Mardin'e hayırlı olsun"], ["7436823863331179793", "Yeni sahibine hayırlı olsun"], ["7598941339048381717", "Anahtar teslimi"]];
-$("#reviews").innerHTML = teslim.map(([id, t]) => `<a class="rv reveal" href="https://www.tiktok.com/@f5motorss/video/${id}" target="_blank" rel="noopener"><img loading="lazy" src="/media/tiktok/${id}.jpg" alt=""><div><q>${t}</q><small>▶ Teslimat videosunu izle</small></div></a>`).join("");
+$("#reviews").innerHTML = teslim.map(([id, t]) => `<a class="rv reveal" href="https://www.tiktok.com/@f5motorss/video/${id}" target="_blank" rel="noopener"><img loading="lazy" src="media/tiktok/${id}.jpg" alt=""><div><q>${t}</q><small>▶ Teslimat videosunu izle</small></div></a>`).join("");
 
 // animasyon
 const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .15 });
 document.querySelectorAll(".reveal").forEach(el => io.observe(el));
 
 // sosyal medya akışı
-Promise.all(["/media/tiktok.json", "/media/instagram.json"].map(u => fetch(u).then(r => r.json()).catch(() => []))).then(([tt, ig]) => {
+Promise.all(["media/tiktok.json", "media/instagram.json"].map(u => fetch(u).then(r => r.json()).catch(() => []))).then(([tt, ig]) => {
   const clean = s => (s || "").replace(/#\S+|@\S+/g, "").trim().slice(0, 70);
-  const a = ig.map(x => ({ u: x.url, img: "/" + x.img, t: x.baslik, k: "Instagram" })), b = tt.map(x => ({ u: x.url, img: "/" + x.img, t: clean(x.desc) || "F5 Motors", k: "TikTok" }));
+  const a = ig.map(x => ({ u: x.url, img: x.img, t: x.baslik, k: "Instagram" })), b = tt.map(x => ({ u: x.url, img: x.img, t: clean(x.desc) || "F5 Motors", k: "TikTok" }));
   const mix = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (b[i]) mix.push(b[i]); if (a[i]) mix.push(a[i]); }
   $("#feed").innerHTML = mix.map(x => `<a href="${x.u}" target="_blank" rel="noopener"><img loading="lazy" src="${x.img}" alt=""><i>${x.k} ▶</i><span>${x.t}</span></a>`).join("");
 });

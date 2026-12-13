@@ -3,20 +3,20 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
-<title>{{TITLE}}</title>
-<meta name="description" content="{{DESC}}">
-<meta property="og:title" content="{{TITLE}}">
-<meta property="og:description" content="{{DESC}}">
-<meta property="og:image" content="{{IMG}}">
-<link rel="icon" href="/logo-mark.png">
+<title>F5 Motors | Araç Detayı</title><!--TITLE-->
+<meta name="description" content="F5 Motors, Beylikdüzü Autopia ikinci el araç.">
+<meta property="og:title" content="F5 Motors">
+<meta property="og:description" content="F5 Motors, Beylikdüzü Autopia ikinci el araç.">
+<meta property="og:image" content="logo.png">
+<link rel="icon" href="logo-mark.png">
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="/style.css">
+<link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header id="hdr" class="solid">
   <div class="wrap nav">
-    <a href="/" class="logo"><img src="/logo-mark.png" alt="F5 Motors"><span><strong><b>F5</b> MOTORS</strong><small>SINCE 1990</small></span></a>
-    <nav class="menu" id="menu"><a href="/#ilanlar">İlanlar</a><a href="/#vade">Vade Hesapla</a><a href="/#takas">Aracını Sat</a><a href="/#iletisim">İletişim</a></nav>
+    <a href="index.html" class="logo"><img src="logo-mark.png" alt="F5 Motors"><span><strong><b>F5</b> MOTORS</strong><small>SINCE 1990</small></span></a>
+    <nav class="menu" id="menu"><a href="index.html#ilanlar">İlanlar</a><a href="index.html#vade">Vade Hesapla</a><a href="index.html#takas">Aracını Sat</a><a href="index.html#iletisim">İletişim</a></nav>
     <a class="btn btn-red" href="tel:+905075572866" onclick="F5.track('ara')">📞 Hemen Ara</a>
     <button class="burger" id="burger" aria-label="Menü">☰</button>
   </div>
@@ -27,17 +27,18 @@
 <footer><div class="wrap"><span>© <span id="yr"></span> F5 Motors · Tüm hakları saklıdır.</span><span>Beylikdüzü Autopia · İstanbul</span></div></footer>
 <a class="fab" href="https://wa.me/905075572866" target="_blank" aria-label="WhatsApp" onclick="F5.track('whatsapp')">💬</a>
 
-<script src="/data.js"></script>
-<script src="/ui.js"></script>
+<script src="data.js"></script>
+<script src="ui.js"></script>
 <script>
 $("#yr").textContent = new Date().getFullYear();
 (async () => {
   const cars = await initUI();
-  const id = +location.pathname.split("/")[2].split("-")[0];
+  const id = +new URLSearchParams(location.search).get("id");
   const c = cars.find(x => x.id === id);
-  if (!c) { $("#page").innerHTML = '<h1 class="title">Araç bulunamadı</h1><a class="btn btn-red" href="/#ilanlar">Tüm ilanlar</a>'; return; }
+  if (!c) { $("#page").innerHTML = '<h1 class="title">Araç bulunamadı</h1><a class="btn btn-red" href="index.html#ilanlar">Tüm ilanlar</a>'; return; }
   F5.track("arac:" + id);
-  const photos = F5.photos(c), t = F5.title(c), url = location.origin + F5.slug(c);
+  const photos = F5.photos(c), t = F5.title(c), url = new URL(F5.slug(c), location.href).href;
+  document.title = t + " | F5 Motors";
   const vid = c.video && c.video.split("/video/")[1];
   const wa = encodeURIComponent(`Merhaba, ${t} (${F5.tl(c.fiyat)}) hakkında bilgi almak istiyorum. ${url}`);
   const e = c.ekspertiz || {};
@@ -46,11 +47,11 @@ $("#yr").textContent = new Date().getFullYear();
 
   // Google için yapılandırılmış veri
   const ld = document.createElement("script"); ld.type = "application/ld+json";
-  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Car", name: t, brand: c.marka, model: c.model, vehicleModelDate: c.yil, fuelType: c.yakit, vehicleTransmission: c.vites, color: c.renk, image: photos.map(p => location.origin + p), mileageFromOdometer: c.km != null ? { "@type": "QuantitativeValue", value: c.km, unitCode: "KMT" } : undefined, offers: { "@type": "Offer", priceCurrency: "TRY", price: c.fiyat || undefined, availability: c.satildi ? "https://schema.org/SoldOut" : "https://schema.org/InStock", seller: { "@type": "AutoDealer", name: "F5 Motors" } } });
+  ld.textContent = JSON.stringify({ "@context": "https://schema.org", "@type": "Car", name: t, brand: c.marka, model: c.model, vehicleModelDate: c.yil, fuelType: c.yakit, vehicleTransmission: c.vites, color: c.renk, image: photos.map(p => new URL(p, location.href).href), mileageFromOdometer: c.km != null ? { "@type": "QuantitativeValue", value: c.km, unitCode: "KMT" } : undefined, offers: { "@type": "Offer", priceCurrency: "TRY", price: c.fiyat || undefined, availability: c.satildi ? "https://schema.org/SoldOut" : "https://schema.org/InStock", seller: { "@type": "AutoDealer", name: "F5 Motors" } } });
   document.head.append(ld);
 
   $("#page").innerHTML = `
-    <div class="crumb"><a href="/">Ana sayfa</a> › <a href="/#ilanlar">İlanlar</a> › ${t}</div>
+    <div class="crumb"><a href="index.html">Ana sayfa</a> › <a href="index.html#ilanlar">İlanlar</a> › ${t}</div>
     <div class="dgrid">
       <div>
         <div class="gal-main${c.satildi ? " sold" : ""}"><div class="ph" style="height:100%"><img id="gimg" src="${photos[0]}" alt="${t}"></div>
@@ -63,7 +64,7 @@ $("#yr").textContent = new Date().getFullYear();
           <span class="tag">${c.kasa || ""}${c.satildi ? " · SATILDI" : ""}</span>
           <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;line-height:1.1">${c.marka} ${c.model}</h1>
           <div class="price" style="font-size:2rem;color:var(--red2)">${c.satildi ? "Satıldı" : priceHtml(c)}</div>
-          ${c.fiyat && !c.satildi ? `<p class="mo">%30 peşinat, 24 ay: aylık <b>${F5.tl(aylik(c.fiyat * .7, 24, .0349))}</b>'den · <a href="/#vade" style="text-decoration:underline">hesapla</a></p>` : ""}
+          ${c.fiyat && !c.satildi ? `<p class="mo">%30 peşinat, 24 ay: aylık <b>${F5.tl(aylik(c.fiyat * .7, 24, .0349))}</b>'den · <a href="index.html#vade" style="text-decoration:underline">hesapla</a></p>` : ""}
           <div class="spec">
             <div><small>Yıl</small><b>${c.yil || "—"}</b></div><div><small>Kilometre</small><b>${c.km != null ? c.km.toLocaleString("tr-TR") : "—"}</b></div>
             <div><small>Yakıt</small><b>${c.yakit || "—"}</b></div><div><small>Vites</small><b>${c.vites || "—"}</b></div>
@@ -73,7 +74,7 @@ $("#yr").textContent = new Date().getFullYear();
             <div><small>Boya</small><b>${e.boya || "Sorunuz"}</b></div><div><small>Değişen</small><b>${e.degisen || "Sorunuz"}</b></div><div><small>Tramer</small><b>${e.tramer || "Sorunuz"}</b></div>
           </div></div>
           ${c.aciklama ? `<p style="color:#c8c8d0">${c.aciklama}</p>` : ""}
-          ${c.satildi ? `<a class="btn btn-red" style="justify-content:center" href="/#ilanlar">Benzer araçlara bak</a>` : `
+          ${c.satildi ? `<a class="btn btn-red" style="justify-content:center" href="index.html#ilanlar">Benzer araçlara bak</a>` : `
           <a class="btn btn-red" style="justify-content:center" target="_blank" href="https://wa.me/905075572866?text=${wa}" onclick="F5.track('whatsapp');F5.track('wa:${c.id}')">💬 WhatsApp ile sor</a>
           <a class="btn btn-ghost" style="justify-content:center" href="tel:+905075572866" onclick="F5.track('ara')">📞 0507 557 28 66</a>`}
           <div class="share">

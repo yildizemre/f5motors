@@ -74,20 +74,24 @@ http.createServer(async (req, res) => {
     return send(res, 200, { ok: true });
   }
 
-  // Araç sayfası: /arac/12-mercedes-benz-c-200  → başlık ve açıklama sunucuda doldurulur (Google için)
-  const am = /^\/arac\/(\d+)/.exec(p);
-  if (am) {
-    const c = cars().find(x => x.id == am[1]);
+  // Araç sayfası: başlık ve açıklama sunucuda doldurulur (Google için). /arac/12 eski adresleri yönlendirir.
+  const old = /^\/arac\/(\d+)/.exec(p);
+  if (old) { res.writeHead(301, { Location: "/arac.html?id=" + old[1] }); return res.end(); }
+  if (p === "/arac.html") {
+    const c = cars().find(x => x.id == url.searchParams.get("id"));
     let html = fs.readFileSync(path.join(DIR, "arac.html"), "utf8");
-    const t = c ? `${c.yil || ""} ${c.marka} ${c.model} | F5 Motors` : "Araç bulunamadı | F5 Motors";
-    const d = c ? `${c.yil || ""} ${c.marka} ${c.model}${c.km != null ? ", " + c.km.toLocaleString("tr-TR") + " km" : ""}. ${c.aciklama || ""} F5 Motors, Beylikdüzü Autopia.` : "";
-    html = html.replace("{{TITLE}}", esc(t)).replace(/{{DESC}}/g, esc(d)).replace("{{IMG}}", esc(c ? c.img : "/logo.png"));
-    res.writeHead(c ? 200 : 404, { "Content-Type": TYPES[".html"], "Cache-Control": "no-cache" }); return res.end(html);
+    if (c) {
+      const t = esc(`${c.yil || ""} ${c.marka} ${c.model} | F5 Motors`.trim());
+      const d = esc(`${c.yil || ""} ${c.marka} ${c.model}${c.km != null ? ", " + c.km.toLocaleString("tr-TR") + " km" : ""}. ${c.aciklama || ""} F5 Motors, Beylikdüzü Autopia.`);
+      html = html.replace(/<title>.*?<\/title><!--TITLE-->/, `<title>${t}</title>`).replace('name="description" content="F5 Motors, Beylikdüzü Autopia ikinci el araç."', `name="description" content="${d}"`)
+        .replace('property="og:title" content="F5 Motors"', `property="og:title" content="${t}"`).replace('property="og:description" content="F5 Motors, Beylikdüzü Autopia ikinci el araç."', `property="og:description" content="${d}"`).replace('property="og:image" content="logo.png"', `property="og:image" content="${esc(c.img)}"`);
+    }
+    res.writeHead(200, { "Content-Type": TYPES[".html"], "Cache-Control": "no-cache" }); return res.end(html);
   }
   if (p === "/sitemap.xml") {
     const host = "http://" + req.headers.host;
     res.writeHead(200, { "Content-Type": TYPES[".xml"] });
-    return res.end(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${host}/</loc></url>${cars().map(c => `<url><loc>${host}/arac/${c.id}</loc></url>`).join("")}</urlset>`);
+    return res.end(`<?xml version="1.0" encoding="UTF-8"?><urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9"><url><loc>${host}/</loc></url>${cars().map(c => `<url><loc>${host}/arac.html?id=${c.id}</loc></url>`).join("")}</urlset>`);
   }
 
   if (p.startsWith("/uploads/")) {
