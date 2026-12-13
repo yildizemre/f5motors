@@ -2,11 +2,11 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<style>html{background:#0b0b0d;color:#f3f3f5}</style>
+<style>html{background:#f5f5f7;color:#111114}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="robots" content="noindex">
 <title>F5 Motors | Yönetim Paneli</title>
-<link rel="icon" href="logo-mark.png">
+<link rel="icon" href="logo-mark-dark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" media="print" onload="this.media='all'">
 <style>
 :root{--red:#e3262b;--bg:#0b0b0d;--card:#141418;--card2:#1b1b21;--line:#26262e;--mut:#9a9aa6;--green:#22c55e}
@@ -114,7 +114,7 @@ form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));g
     <div class="box">
       <h2>İlanlar <small style="color:var(--mut);font-weight:500">Fiyatı düşürdüğünüzde, o araç için fiyat alarmı kuranlar listelenir.</small></h2>
       <div id="alarms"></div>
-      <table><thead><tr><th></th><th>Araç</th><th>Fiyat (₺)</th><th>👁 Bugün</th><th>👁 Toplam</th><th>💬 WhatsApp</th><th>🔔</th><th>Durum</th><th></th></tr></thead><tbody id="list"></tbody></table>
+      <table><thead><tr><th></th><th>Araç</th><th>Fiyat (₺)</th><th>Sahibinden linki</th><th>👁 Bugün</th><th>👁 Toplam</th><th>💬 WhatsApp</th><th>🔔</th><th>Durum</th><th></th></tr></thead><tbody id="list"></tbody></table>
     </div>
     <div class="box">
       <h2>Yeni ilan ekle</h2>
@@ -126,7 +126,7 @@ form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));g
         <select name="kasa"><option>Sedan</option><option>Hatchback</option><option>SUV</option><option>Coupe</option><option>Station</option><option>Ticari</option></select>
         <input name="renk" placeholder="Renk"><input name="fiyat" type="number" placeholder="Fiyat (₺)">
         <input name="img" placeholder="Kapak fotoğrafı yolu/URL" required>
-        <input name="video" placeholder="TikTok video linki">
+        <input name="video" placeholder="TikTok video linki"><input name="sahibinden" placeholder="Sahibinden ilan linki">
         <input name="boya" placeholder="Boya"><input name="degisen" placeholder="Değişen"><input name="tramer" placeholder="Tramer">
         <input name="aciklama" placeholder="Açıklama" style="grid-column:1/-1">
         <label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" name="vitrin"> Vitrin</label>
@@ -228,12 +228,14 @@ function drawList() {
     <td><a href="${F5.slug(c)}" target="_blank"><img class="t" src="${c.img}"></a></td>
     <td><b>${c.marka}</b> ${c.model}<br><small style="color:var(--mut)">${[c.yil, c.km != null && c.km.toLocaleString("tr-TR") + " km"].filter(Boolean).join(" · ")}</small></td>
     <td><input class="price" type="number" value="${c.fiyat ?? ""}" placeholder="Fiyat yok" onchange="setPrice(${c.id},this.value)">${c.eskiFiyat && c.fiyat < c.eskiFiyat ? `<br><small class="up">▼ ${F5.tl(c.eskiFiyat)}'den düştü</small>` : ""}</td>
+    <td><input type="url" value="${c.sahibinden || ""}" placeholder="https://www.sahibinden.com/ilan/..." style="width:200px" onchange="setLink(${c.id},this.value)"></td>
     <td>${t["arac:" + c.id] || 0}</td><td>${total("arac:", c.id)}</td><td><b>${total("wa:", c.id)}</b></td><td>${alarmsOf(c.id).length || ""}</td>
     <td><button class="sm ${c.satildi ? "" : "red"}" onclick="toggleSold(${c.id})">${c.satildi ? "Satışa geri al" : "Satıldı işaretle"}</button></td>
     <td><button class="sm" onclick="del(${c.id})">Sil</button></td></tr>`).join("");
 }
 async function update(id, fn) { const list = await F5.cars(), c = list.find(x => x.id === id); fn(c); await F5.saveCars(list); draw(); }
 const setPrice = (id, v) => update(id, c => { const yeni = v ? +v : null; if (c.fiyat && yeni && yeni < c.fiyat) c.eskiFiyat = c.fiyat; else if (yeni && c.eskiFiyat && yeni >= c.eskiFiyat) delete c.eskiFiyat; c.fiyat = yeni; });
+const setLink = (id, v) => update(id, c => c.sahibinden = /^https:\/\/(www\.)?sahibinden\.com\//.test(v.trim()) ? v.trim() : (v.trim() ? (alert("Lütfen sahibinden.com ilan linki girin"), c.sahibinden) : null));
 const toggleSold = id => update(id, c => c.satildi = c.satildi ? null : F5.today());
 async function del(id) { if (confirm("İlan silinsin mi?")) { await F5.saveCars((await F5.cars()).filter(c => c.id !== id)); draw(); } }
 $("#add").onsubmit = async e => {

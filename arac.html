@@ -2,22 +2,22 @@
 <html lang="tr">
 <head>
 <meta charset="UTF-8">
-<style>html{background:#0b0b0d;color:#f3f3f5}</style>
+<style>html{background:#f5f5f7;color:#111114}</style>
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>F5 Motors | Araç Detayı</title><!--TITLE-->
 <meta name="description" content="F5 Motors, Beylikdüzü Autopia ikinci el araç.">
 <meta property="og:title" content="F5 Motors">
 <meta property="og:description" content="F5 Motors, Beylikdüzü Autopia ikinci el araç.">
 <meta property="og:image" content="logo.png">
-<link rel="icon" href="logo-mark.png">
+<link rel="icon" href="logo-mark-dark.png">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" media="print" onload="this.media='all'">
 <link rel="stylesheet" href="style.css">
 </head>
 <body>
 <header id="hdr" class="solid">
   <div class="wrap nav">
-    <a href="index.html" class="logo"><img src="logo-mark.png" alt="F5 Motors"><span><strong><b>F5</b> MOTORS</strong><small>SINCE 1990</small></span></a>
-    <nav class="menu" id="menu"><a href="index.html#ilanlar">İlanlar</a><a href="index.html#vade">Vade Hesapla</a><a href="index.html#takas">Aracını Sat</a><a href="index.html#iletisim">İletişim</a></nav>
+    <a href="index.html" class="logo"><img src="logo-mark-dark.png" alt="F5 Motors"><span><strong><b>F5</b> MOTORS</strong><small>SINCE 1990</small></span></a>
+    <nav class="menu" id="menu"><a href="index.html#ilanlar">İlanlar</a><a href="index.html#vade">Vade Hesapla</a><a href="index.html#takas">Aracını Sat</a><a href="blog.html">Blog</a><a href="index.html#iletisim">İletişim</a></nav>
     <a class="btn btn-red" href="tel:+905075572866" onclick="F5.track('ara')">📞 Hemen Ara</a>
     <button class="burger" id="burger" aria-label="Menü">☰</button>
   </div>
@@ -32,6 +32,25 @@
 <script src="ui.js"></script>
 <script>
 $("#yr").textContent = new Date().getFullYear();
+const PARCA = [
+  ["on-tampon", "Ön tampon", 40, 4, 120, 22], ["kaput", "Kaput", 46, 30, 108, 70],
+  ["sol-on-camurluk", "Sol ön çamurluk", 8, 30, 34, 70], ["sag-on-camurluk", "Sağ ön çamurluk", 158, 30, 34, 70],
+  ["sol-on-kapi", "Sol ön kapı", 8, 104, 34, 82], ["sag-on-kapi", "Sağ ön kapı", 158, 104, 34, 82],
+  ["tavan", "Tavan", 46, 104, 108, 172],
+  ["sol-arka-kapi", "Sol arka kapı", 8, 190, 34, 82], ["sag-arka-kapi", "Sağ arka kapı", 158, 190, 34, 82],
+  ["sol-arka-camurluk", "Sol arka çamurluk", 8, 276, 34, 70], ["sag-arka-camurluk", "Sağ arka çamurluk", 158, 276, 34, 70],
+  ["bagaj", "Bagaj", 46, 280, 108, 66], ["arka-tampon", "Arka tampon", 40, 350, 120, 22]];
+const DURUM = { orijinal: ["Orijinal", "#d4d4d8"], lokal: ["Lokal boyalı", "#fcd34d"], boyali: ["Boyalı", "#f97316"], degisen: ["Değişen", "#e3262b"] };
+function paintMap(m) {
+  const d = k => DURUM[m[k]?.durum || m[k] || "orijinal"] || DURUM.orijinal;
+  const mk = k => m[k]?.mikron;
+  const svg = `<svg viewBox="0 0 200 378" aria-label="Boya haritası">${PARCA.map(([k, n, x, y, w, hh]) => `<rect x="${x}" y="${y}" width="${w}" height="${hh}" rx="10" fill="${d(k)[1]}"><title>${n}: ${d(k)[0]}${mk(k) ? " · " + mk(k) + " µm" : ""}</title></rect>`).join("")}</svg>`;
+  const changed = PARCA.filter(([k]) => (m[k]?.durum || m[k] || "orijinal") !== "orijinal");
+  const hasMk = PARCA.some(([k]) => mk(k));
+  return `<div class="paint">${svg}<div><div class="legend">${Object.values(DURUM).map(([n, c]) => `<span><i style="background:${c}"></i>${n}</span>`).join("")}</div>
+    <p style="margin-top:1rem;font-weight:700">${changed.length ? changed.map(([k, n]) => n + ": " + d(k)[0]).join(", ") : "Tüm parçalar orijinal"}</p></div></div>
+    ${hasMk ? `<table class="ptable">${PARCA.filter(([k]) => mk(k)).map(([k, n]) => `<tr><td>${n}</td><td>${mk(k)} µm</td></tr>`).join("")}</table>` : ""}`;
+}
 (async () => {
   const cars = await initUI();
   const id = +new URLSearchParams(location.search).get("id");
@@ -56,16 +75,27 @@ $("#yr").textContent = new Date().getFullYear();
     <div class="dgrid">
       <div>
         <div class="gal-main${c.satildi ? " sold" : ""}"><div class="ph" style="height:100%"><img id="gimg" src="${photos[0]}" alt="${t}"></div>
-          ${photos.length > 1 ? '<button class="pv" onclick="go(-1)">‹</button><button class="nx" onclick="go(1)">›</button>' : ""}</div>
+          ${photos.length > 1 ? '<button class="pv" onclick="go(-1)">‹</button><button class="nx" onclick="go(1)">›</button>' : ""}<span class="gal-count" id="gcount">1 / ${photos.length}</span></div>
         ${photos.length > 1 ? `<div class="gal-thumbs">${photos.map((p, i) => `<img src="${p}" data-i="${i}" class="${i ? "" : "on"}" alt="">`).join("")}</div>` : ""}
-        ${vid ? `<h2 style="font-size:1.4rem;font-weight:900;margin:2rem 0 1rem">Araç videosu</h2><div class="video"><iframe loading="lazy" src="https://www.tiktok.com/player/v1/${vid}?music_info=0&description=0" allow="fullscreen; encrypted-media" title="Araç videosu"></iframe></div>` : ""}
+        ${c.boyaHaritasi ? `<div class="dsec panelbox"><h2>Boya & değişen raporu</h2>${paintMap(c.boyaHaritasi)}</div>` : ""}
+        ${!c.satildi ? `<div class="dsec panelbox"><h2>Vade hesaplama</h2>
+          <div class="mini-calc">
+            <div class="row2">
+              <div><label>Araç fiyatı (₺)</label><input type="number" id="mF" value="${c.fiyat || ""}" placeholder="Fiyat girin"></div>
+              <div><label>Vade</label><select id="mV"><option>12</option><option>18</option><option selected>24</option><option>36</option><option>48</option></select></div>
+            </div>
+            <div><label>Peşinat <b id="mPl"></b></label><input type="range" id="mP" min="0" max="80" value="30"></div>
+            <div class="mini-res"><span>Aylık taksit<br><small class="note" id="mInfo"></small></span><b id="mR">—</b></div>
+            <p class="note">* Aylık %3,49 faiz ile örnek hesaplamadır. Kesin teklif için bizi arayın.</p>
+          </div></div>` : ""}
+        ${vid ? `<div class="dsec"><h2>Araç videosu</h2><div class="video"><iframe loading="lazy" src="https://www.tiktok.com/player/v1/${vid}?music_info=0&description=0" allow="fullscreen; encrypted-media" title="Araç videosu"></iframe></div></div>` : ""}
       </div>
       <aside class="side">
         <div class="panelbox" style="display:grid;gap:1rem">
           <span class="tag">${c.kasa || ""}${c.satildi ? " · SATILDI" : ""}</span>
           <h1 style="font-size:clamp(1.6rem,3vw,2.2rem);font-weight:900;line-height:1.1">${c.marka} ${c.model}</h1>
-          <div class="price" style="font-size:2rem;color:var(--red2)">${c.satildi ? "Satıldı" : priceHtml(c)}</div>
-          ${c.fiyat && !c.satildi ? `<p class="mo">%30 peşinat, 24 ay: aylık <b>${F5.tl(aylik(c.fiyat * .7, 24, .0349))}</b>'den · <a href="index.html#vade" style="text-decoration:underline">hesapla</a></p>` : ""}
+          <div class="price" style="font-size:2rem;color:var(--red)">${c.satildi ? "Satıldı" : priceHtml(c)}</div>
+          ${c.fiyat && !c.satildi ? `<p class="mo">%30 peşinat, 24 ay: aylık <b>${F5.tl(aylik(c.fiyat * .7, 24, .0349))}</b>'den</p>` : ""}
           <div class="spec">
             <div><small>Yıl</small><b>${c.yil || "—"}</b></div><div><small>Kilometre</small><b>${c.km != null ? c.km.toLocaleString("tr-TR") : "—"}</b></div>
             <div><small>Yakıt</small><b>${c.yakit || "—"}</b></div><div><small>Vites</small><b>${c.vites || "—"}</b></div>
@@ -74,10 +104,11 @@ $("#yr").textContent = new Date().getFullYear();
           <div><small class="note">EKSPERTİZ</small><div class="eks" style="margin-top:.4rem">
             <div><small>Boya</small><b>${e.boya || "Sorunuz"}</b></div><div><small>Değişen</small><b>${e.degisen || "Sorunuz"}</b></div><div><small>Tramer</small><b>${e.tramer || "Sorunuz"}</b></div>
           </div></div>
-          ${c.aciklama ? `<p style="color:#c8c8d0">${c.aciklama}</p>` : ""}
+          ${c.aciklama ? `<p style="color:var(--txt2)">${c.aciklama}</p>` : ""}
           ${c.satildi ? `<a class="btn btn-red" style="justify-content:center" href="index.html#ilanlar">Benzer araçlara bak</a>` : `
-          <a class="btn btn-red" style="justify-content:center" target="_blank" href="https://wa.me/905075572866?text=${wa}" onclick="F5.track('whatsapp');F5.track('wa:${c.id}')">💬 WhatsApp ile sor</a>
-          <a class="btn btn-ghost" style="justify-content:center" href="tel:+905075572866" onclick="F5.track('ara')">📞 0507 557 28 66</a>`}
+          <a class="btn btn-red" style="justify-content:center;font-size:1.05rem" href="tel:+905075572866" onclick="F5.track('ara')">📞 Hemen Ara · 0507 557 28 66</a>
+          <a class="btn btn-ghost" style="justify-content:center" target="_blank" href="https://wa.me/905075572866?text=${wa}" onclick="F5.track('whatsapp');F5.track('wa:${c.id}')">💬 WhatsApp ile sor</a>`}
+          ${c.sahibinden ? `<a class="btn sahibinden" style="justify-content:center" target="_blank" rel="noopener" href="${c.sahibinden}">sahibinden.com'da gör ↗</a>` : ""}
           <div class="share">
             <button class="btn btn-ghost${fav ? " on" : ""}" data-fav="${c.id}">♥ Favori</button>
             <button class="btn btn-ghost${cmp ? " on" : ""}" data-cmp="${c.id}">⇄ Karşılaştır</button>
@@ -98,8 +129,17 @@ $("#yr").textContent = new Date().getFullYear();
 
   let i = 0;
   window.go = d => { i = (i + d + photos.length) % photos.length; show(); };
-  const show = () => { $("#gimg").src = photos[i]; document.querySelectorAll(".gal-thumbs img").forEach(t => t.classList.toggle("on", +t.dataset.i === i)); };
+  const show = () => { $("#gimg").src = photos[i]; $("#gcount") && ($("#gcount").textContent = `${i + 1} / ${photos.length}`); document.querySelectorAll(".gal-thumbs img").forEach(t => t.classList.toggle("on", +t.dataset.i === i)); };
   document.querySelectorAll(".gal-thumbs img").forEach(t => t.onclick = () => { i = +t.dataset.i; show(); });
+  const mcalc = () => {
+    if (!$("#mF")) return;
+    const f = +$("#mF").value || 0, p = +$("#mP").value, n = +$("#mV").value, pes = f * p / 100;
+    $("#mPl").textContent = `%${p}${f ? " · " + F5.tl(pes) : ""}`;
+    $("#mR").textContent = f ? F5.tl(aylik(f - pes, n, .0349)) : "—";
+    $("#mInfo").textContent = f ? `${n} ay · kredi ${F5.tl(f - pes)}` : "Fiyat girerek hesaplayın";
+  };
+  ["mF", "mP", "mV"].forEach(k => $("#" + k)?.addEventListener("input", () => { mcalc(); F5.track("vade"); }, { once: false }));
+  mcalc();
   window.share = async () => { try { if (navigator.share) await navigator.share({ title: t, url }); else { await navigator.clipboard.writeText(url); toast("Link kopyalandı"); } } catch { } };
   $("#alarm") && ($("#alarm").onsubmit = async ev => {
     ev.preventDefault(); const f = Object.fromEntries(new FormData(ev.target));

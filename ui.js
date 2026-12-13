@@ -25,9 +25,16 @@ function cardHtml(c) {
     <a href="${F5.slug(c)}" data-car="${c.id}">
       <div class="ph"><img loading="lazy" src="${c.img}" alt="${F5.title(c)}">${c.vitrin ? '<span class="badge">VİTRİN</span>' : ""}</div>
       <div class="bd">
-        <h3>${c.marka} <small>${c.model}</small></h3>
-        <div class="chips">${[c.yil, c.km != null && c.km.toLocaleString("tr-TR") + " km", c.yakit, c.vites].filter(Boolean).map(x => `<span>${x}</span>`).join("")}</div>
-        <div class="ft"><div class="price">${c.satildi ? "Satıldı" : priceHtml(c)}</div>${c.satildi ? "" : drop ? `<div class="drop">▼ Fiyatı düştü</div>` : c.fiyat ? `<div class="mo">aylık <b>${F5.tl(aylik(c.fiyat * .7, 24, .0349))}</b>'den</div>` : '<div class="mo"><b>Vade imkânı</b></div>'}</div>
+        <div class="meta">${[c.marka, c.kasa].filter(Boolean).join(" · ")}</div>
+        <h3>${c.model}</h3>
+        <div class="specs">
+          <div><small>Yıl</small><b>${c.yil || "—"}</b></div>
+          <div><small>Km</small><b>${c.km != null ? c.km.toLocaleString("tr-TR") : "—"}</b></div>
+          <div><small>Vites</small><b>${c.vites || "—"}</b></div>
+          <div><small>Yakıt</small><b>${c.yakit || "—"}</b></div>
+        </div>
+        <div class="ft"><div><div class="price">${c.satildi ? "Satıldı" : priceHtml(c)}</div>${c.satildi ? "" : drop ? `<div class="drop">▼ Fiyatı düştü</div>` : c.fiyat ? `<div class="mo">aylık <b>${F5.tl(aylik(c.fiyat * .7, 24, .0349))}</b>'den</div>` : '<div class="mo">Vade & takas imkânı</div>'}</div>
+          <span class="btn btn-dark" style="padding:.55rem .95rem;font-size:.82rem">İncele →</span></div>
       </div>
     </a>
   </article>`;
@@ -76,7 +83,23 @@ function openCompare() {
   $("#cmpModal").classList.add("on");
 }
 
+const ICON = {
+  tel: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M22 16.9v3a2 2 0 0 1-2.2 2 19.8 19.8 0 0 1-8.6-3.1 19.5 19.5 0 0 1-6-6A19.8 19.8 0 0 1 2.1 4.2 2 2 0 0 1 4.1 2h3a2 2 0 0 1 2 1.7c.1.9.4 1.8.7 2.7a2 2 0 0 1-.5 2.1L8 9.8a16 16 0 0 0 6 6l1.3-1.3a2 2 0 0 1 2.1-.4c.9.3 1.8.6 2.7.7a2 2 0 0 1 1.7 2z"/></svg>',
+  wa: '<svg viewBox="0 0 24 24" fill="currentColor"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5.7.3 1.3.5 1.7.6.7.2 1.4.2 1.9.1.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 2a10 10 0 0 0-8.6 15.1L2 22l5-1.3A10 10 0 1 0 12 2zm0 18.2c-1.5 0-3-.4-4.2-1.1l-.3-.2-3 .8.8-2.9-.2-.3A8.2 8.2 0 1 1 12 20.2z"/></svg>',
+  car: '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M5 17h14M5 17a2 2 0 1 0 4 0M5 17H3v-5l2-5h14l2 5v5h-2m-4 0a2 2 0 1 0 4 0"/><path d="M5 12h14"/></svg>'
+};
+function bottomBar() {
+  if ($(".bbar")) return;
+  const home = /index\.html$|\/$/.test(location.pathname);
+  const b = document.createElement("nav"); b.className = "bbar";
+  b.innerHTML = `<a class="call" href="tel:+905075572866" onclick="F5.track('ara')">${ICON.tel}Ara</a>
+    <a class="wa" href="https://wa.me/905075572866" target="_blank" onclick="F5.track('whatsapp')">${ICON.wa}WhatsApp</a>
+    <a href="${home ? "#ilanlar" : "index.html#ilanlar"}">${ICON.car}Araçlar</a>`;
+  document.body.append(b);
+}
+
 async function initUI() {
+  bottomBar();
   CARS = await F5.cars();
   drawCompareBar();
   addEventListener("scroll", () => $("#hdr")?.classList.toggle("solid", scrollY > 30));
