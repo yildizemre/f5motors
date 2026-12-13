@@ -1,0 +1,297 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>F5 Motors | Beylikdüzü Autopia — 1990'dan Beri Güvenle</title>
+<meta name="description" content="F5 Motors: İstanbul Beylikdüzü Autopia Galericiler Sitesi'nde ikinci el araç alım satım, vade ve finansman seçenekleri.">
+<link rel="icon" href="/logo-mark.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="/style.css">
+</head>
+<body>
+
+<header id="hdr">
+  <div class="wrap nav">
+    <a href="#" class="logo"><img src="/logo-mark.png" alt="F5 Motors"><span><strong><b>F5</b> MOTORS</strong><small>SINCE 1990</small></span></a>
+    <nav class="menu" id="menu">
+      <a href="#ilanlar">İlanlar</a><a href="#vade">Vade & Kredi</a><a href="#takas">Aracını Sat</a><a href="#hakkimizda">Hakkımızda</a><a href="#iletisim">İletişim</a>
+    </nav>
+    <a class="btn btn-red" href="tel:+905075572866" onclick="F5.track('ara')">📞 Hemen Ara</a>
+    <button class="burger" id="burger" aria-label="Menü">☰</button>
+  </div>
+</header>
+
+<section class="hero">
+  <div class="wrap">
+    <span class="tag">Beylikdüzü Autopia · 1990'dan beri</span>
+    <h1>Güvenle başlar, <span>memnuniyetle</span> devam eder.</h1>
+    <p>Farklı marka ve segmentlerde, ekspertizli ikinci el araçlar. Uygun vade ve finansman seçenekleriyle hayalinizdeki araca bugün sahip olun.</p>
+    <div class="cta">
+      <a href="#ilanlar" class="btn btn-red">Araçları İncele →</a>
+      <a href="#vade" class="btn btn-ghost">Vade Hesapla</a>
+    </div>
+    <div class="stats">
+      <div class="stat"><b>35+</b><span>Yıllık tecrübe</span></div>
+      <div class="stat"><b id="stCount">0</b><span>Satıştaki araç</span></div>
+      <div class="stat"><b>%100</b><span>Şeffaf işlem</span></div>
+      <div class="stat"><b>48 Ay</b><span>Vade imkânı</span></div>
+    </div>
+  </div>
+</section>
+
+<section id="ilanlar">
+  <div class="wrap">
+    <span class="tag">Galeri</span>
+    <h2 class="title">Satıştaki Araçlarımız</h2>
+    <div class="filters">
+      <input id="q" placeholder="🔍 Marka, model ara…">
+      <select id="fMarka"><option value="">Tüm markalar</option></select>
+      <select id="fYakit"><option value="">Yakıt</option><option>Benzin</option><option>Dizel</option><option>Hibrit</option><option>Elektrik</option></select>
+      <select id="fVites"><option value="">Vites</option><option>Otomatik</option><option>Manuel</option></select>
+      <select id="fSort"><option value="">Sırala</option><option value="fa">Fiyat ↑</option><option value="fd">Fiyat ↓</option><option value="y">En yeni</option><option value="k">En az km</option></select>
+    </div>
+    <div class="tabs" id="tabs"><button class="on" data-t="all">Satıştakiler</button><button data-t="fav">♥ Favorilerim <span id="favN"></span></button><button data-t="sold">Satılanlar</button></div>
+    <p class="count" id="count"></p>
+    <div class="grid" id="grid"></div>
+  </div>
+</section>
+
+<section class="vade" id="vade">
+  <div class="wrap vgrid">
+    <div class="reveal">
+      <span class="tag">Finansman</span>
+      <h2 class="title">Vade Hesaplama</h2>
+      <p style="color:#c8c8d0">Aracın fiyatını, peşinatınızı ve vadeyi seçin; aylık taksitinizi anında görün. Kesin oranlar için bizi arayın.</p>
+      <div class="perks">
+        <div class="perk"><i>✓</i><div><b>Kredi & senetli seçenekler</b><br><span class="note">İhtiyacınıza uygun alternatif ödeme çözümleri</span></div></div>
+        <div class="perk"><i>⇄</i><div><b>Takas imkânı</b><br><span class="note">Mevcut aracınızı değerlendirelim</span></div></div>
+        <div class="perk"><i>⚡</i><div><b>Hızlı onay</b><br><span class="note">Aynı gün işlem</span></div></div>
+      </div>
+    </div>
+    <div class="calc reveal">
+      <div><label>Araç fiyatı <b id="lFiyat"></b></label><input type="number" id="cFiyat" value="1500000" step="10000"></div>
+      <div><label>Peşinat <b id="lPes"></b></label><input type="range" id="cPes" min="0" max="80" value="30"></div>
+      <div><label>Vade <b id="lVade"></b></label>
+        <select id="cVade"><option>12</option><option>18</option><option selected>24</option><option>36</option><option>48</option></select></div>
+      <div><label>Aylık faiz oranı (%) <b></b></label><input type="number" id="cFaiz" value="3.49" step="0.01"></div>
+      <div class="res">
+        <div class="big"><span>Aylık taksit</span><b id="rAy">—</b></div>
+        <div><span>Kredi tutarı</span><b id="rKredi">—</b></div>
+        <div><span>Toplam geri ödeme</span><b id="rTop">—</b></div>
+      </div>
+      <p class="note">* Hesaplama bilgilendirme amaçlıdır; BSMV/KKDF ve banka koşullarına göre değişebilir.</p>
+      <div style="display:grid;grid-template-columns:1fr 1fr;gap:.6rem">
+        <button class="btn btn-red" style="justify-content:center" onclick="$('#krediModal').classList.add('on')">✓ Ön onay al</button>
+        <a class="btn btn-ghost" id="vadeWa" target="_blank" style="justify-content:center">WhatsApp</a>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="takas">
+  <div class="wrap sell">
+    <div class="reveal">
+      <span class="tag">Aracını Sat · Takas</span>
+      <h2 class="title">Aracınızı değerinde alalım</h2>
+      <p style="color:#c8c8d0">Bilgilerinizi ve birkaç fotoğraf gönderin; ekibimiz aynı gün içinde size bir teklifle dönsün. İsterseniz aracınızı showroomumuzdaki bir araçla takas edin.</p>
+      <div class="steps">
+        <div><b class="n">1</b><span>Aracınızın bilgilerini ve fotoğraflarını gönderin</span></div>
+        <div><b class="n">2</b><span>Aynı gün ön teklifimizi alın</span></div>
+        <div><b class="n">3</b><span>Ekspertiz sonrası anında ödeme veya takas</span></div>
+      </div>
+    </div>
+    <div class="panelbox reveal">
+      <form class="form" id="takasForm">
+        <div><label>Marka</label><input name="Marka" required placeholder="Örn. Volkswagen"></div>
+        <div><label>Model</label><input name="Model" required placeholder="Örn. Passat 1.5 TSI"></div>
+        <div><label>Yıl</label><input name="Yıl" type="number" min="1980" max="2027" required></div>
+        <div><label>Kilometre</label><input name="Km" type="number" min="0" required></div>
+        <div><label>Yakıt / Vites</label><input name="Yakıt/Vites" placeholder="Dizel otomatik"></div>
+        <div><label>Beklenen fiyat (₺)</label><input name="Beklenen fiyat" type="number"></div>
+        <div class="full"><label>Boya / değişen / tramer</label><input name="Hasar" placeholder="Örn. sağ çamurluk boyalı, tramer 12.000 ₺"></div>
+        <div class="full"><label>İlgilendiğim takas aracı (isteğe bağlı)</label><select name="Takas" id="takasSel"><option value="">Sadece satmak istiyorum</option></select></div>
+        <div class="full"><label>Fotoğraflar (en fazla 6)</label><div class="drop-zone" onclick="$('#takasFoto').click()">📷 Fotoğraf seçin veya çekin</div><input type="file" id="takasFoto" accept="image/*" multiple hidden><div class="thumbs" id="takasThumbs"></div></div>
+        <div><label>Adınız</label><input name="ad" required></div>
+        <div><label>Telefon</label><input name="tel" type="tel" required placeholder="05xx xxx xx xx"></div>
+        <button class="btn btn-red full" style="justify-content:center">Teklif iste</button>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="yorumlar" style="padding-top:0">
+  <div class="wrap">
+    <span class="tag">Mutlu Müşteriler</span>
+    <h2 class="title">Yeni sahiplerine hayırlı olsun</h2>
+    <div class="reviews" id="reviews"></div>
+    <div class="gcard reveal">
+      <div><div class="stars">★★★★★</div><b>Müşterilerimiz bizi anlatıyor</b><p class="note">Google'daki gerçek müşteri yorumlarımızı okuyun, siz de deneyiminizi paylaşın.</p></div>
+      <a class="btn btn-ghost" href="https://share.google/STSzgwqzMrydvqij6" target="_blank" rel="noopener">Google yorumlarını oku →</a>
+    </div>
+  </div>
+</section>
+
+<section id="hakkimizda">
+  <div class="wrap about">
+    <div class="img reveal"><img src="/media/tiktok/7715848693559201042.jpg" alt="F5 Motors showroom, Autopia Beylikdüzü"><div class="yr">1990<small>Fırat Tuğrul tarafından kuruldu</small></div></div>
+    <div class="reveal">
+      <span class="tag">Hakkımızda</span>
+      <h2 class="title">Otomobile duyulan tutku, üç kuşaktır aynı güvenle.</h2>
+      <p class="lead">F5 Motors'un hikâyesi 1990 yılında, Fırat Tuğrul'un tek bir prensiple attığı adımla başladı: <b>Sattığın araca, kendi ailen binecekmiş gibi bak.</b></p>
+      <p>Aradan geçen 35 yılda binlerce aileyi yeni araçlarıyla buluşturduk. Bugün İstanbul Beylikdüzü <b>Autopia Galericiler Sitesi</b>'ndeki showroomumuzda, ekonomik hatchback'lerden premium SUV'lara kadar geniş bir portföyü tek çatı altında sunuyoruz.</p>
+      <p>Her aracımızı satışa çıkmadan önce detaylı kontrol ediyor, boya, değişen ve tramer bilgisini açıkça paylaşıyoruz. Kredi, elden senet, kredi kartına taksit ve takas gibi esnek ödeme seçenekleriyle araç sahibi olmayı kolaylaştırıyoruz.</p>
+      <div class="values">
+        <div><i>🛡️</i><b>Şeffaflık</b><span>Ekspertiz, boya ve tramer bilgisi saklanmaz.</span></div>
+        <div><i>🤝</i><b>Güven</b><span>35 yıllık itibar ve binlerce mutlu müşteri.</span></div>
+        <div><i>💳</i><b>Esneklik</b><span>Kredi, senet, takas ve kartla 12 ay taksit.</span></div>
+      </div>
+      <p class="motto">F5 MOTORS: Güvenle başlar, memnuniyetle devam eder.</p>
+    </div>
+  </div>
+</section>
+
+<section style="padding-top:0">
+  <div class="wrap">
+    <span class="tag">Sosyal Medya</span>
+    <h2 class="title">Tüm ilanlar ve araç videoları</h2>
+    <div class="feed" id="feed"></div>
+    <div class="social">
+      <a class="soc ig reveal" href="https://www.instagram.com/f5motorluaraclar" target="_blank" rel="noopener"><div><h3>Instagram</h3><p>@f5motorluaraclar — yeni gelen araçlar, fotoğraflar ve hikâyeler</p></div><span class="btn btn-ghost" style="align-self:flex-start">Takip et →</span></a>
+      <a class="soc tt reveal" href="https://www.tiktok.com/@f5motorss" target="_blank" rel="noopener"><div><h3>TikTok</h3><p>@f5motorss — araç tanıtım videoları</p></div><span class="btn btn-ghost" style="align-self:flex-start">İzle →</span></a>
+    </div>
+  </div>
+</section>
+
+<section id="iletisim" style="padding-top:0">
+  <div class="wrap">
+    <span class="tag">İletişim</span>
+    <h2 class="title">Showroomumuza bekleriz</h2>
+    <div class="contact">
+      <div class="cbox">
+        <a class="row" href="tel:+905075572866" onclick="F5.track('ara')"><i>📞</i><div><small>Telefon</small><b>+90 507 557 28 66</b></div></a>
+        <a class="row" href="https://wa.me/905075572866" target="_blank" onclick="F5.track('whatsapp')"><i>💬</i><div><small>WhatsApp</small><b>Hemen yazın</b></div></a>
+        <a class="row" href="https://share.google/STSzgwqzMrydvqij6" target="_blank"><i>📍</i><div><small>Adres</small><b>Autopia Galericiler Sitesi, Beylikdüzü / İstanbul</b></div></a>
+        <p class="note">Araç fotoğraflarımıza ilan sayfamızdan ve Instagram hesabımızdan ulaşabilirsiniz.</p>
+      </div>
+      <div class="map"><iframe loading="lazy" src="https://www.google.com/maps?q=Autopia+Galericiler+Sitesi+Beylikd%C3%BCz%C3%BC&output=embed" title="Harita"></iframe></div>
+    </div>
+  </div>
+</section>
+
+<footer><div class="wrap"><span>© <span id="yr"></span> F5 Motors · Tüm hakları saklıdır.</span><span>Beylikdüzü Autopia · İstanbul</span></div></footer>
+
+<a class="fab" href="https://wa.me/905075572866" target="_blank" aria-label="WhatsApp" onclick="F5.track('whatsapp')">💬</a>
+
+<div class="modal" id="krediModal"><div class="mbox" style="display:block;padding:2rem;max-width:620px">
+  <button class="close" onclick="$('#krediModal').classList.remove('on')">×</button>
+  <span class="tag">Kredi Ön Başvuru</span>
+  <h2 style="font-size:1.6rem;font-weight:900;margin:.3rem 0 .4rem">Ön onayınızı alalım</h2>
+  <p class="note" style="margin-bottom:1rem" id="krediOzet"></p>
+  <form class="form" id="krediForm">
+    <div><label>Ad soyad</label><input name="ad" required></div>
+    <div><label>Telefon</label><input name="tel" type="tel" required></div>
+    <div><label>Çalışma durumu</label><select name="Çalışma"><option>Özel sektör</option><option>Kamu</option><option>Esnaf / şirket sahibi</option><option>Emekli</option><option>Diğer</option></select></div>
+    <div><label>Aylık net gelir (₺)</label><input name="Gelir" type="number"></div>
+    <div class="full"><label>İlgilendiğiniz araç</label><select name="Araç" id="krediSel"><option value="">Henüz karar vermedim</option></select></div>
+    <div class="full"><label style="display:flex;gap:.5rem;align-items:flex-start;font-weight:500"><input type="checkbox" required style="width:auto;margin-top:3px"> Kişisel verilerimin başvurumu değerlendirmek amacıyla işlenmesini ve benimle iletişime geçilmesini kabul ediyorum.</label></div>
+    <button class="btn btn-red full" style="justify-content:center">Başvuruyu gönder</button>
+  </form>
+</div></div>
+
+<script src="/data.js"></script>
+<script src="/ui.js"></script>
+<script>
+F5.track("ziyaret");
+$("#yr").textContent = new Date().getFullYear();
+(async () => {
+const cars = await initUI();
+const satista = cars.filter(c => !c.satildi);
+$("#stCount").textContent = satista.length;
+
+// ilanlar
+let tab = "all";
+[...new Set(cars.map(c => c.marka))].sort().forEach(m => $("#fMarka").add(new Option(m, m)));
+function render() {
+  const q = $("#q").value.toLowerCase(), fav = F5.list("f5_fav");
+  $("#favN").textContent = fav.length ? `(${fav.length})` : "";
+  let list = cars.filter(c =>
+    (tab === "fav" ? fav.includes(c.id) : tab === "sold" ? c.satildi : !c.satildi) &&
+    (c.marka + " " + c.model).toLowerCase().includes(q) &&
+    (!$("#fMarka").value || c.marka === $("#fMarka").value) &&
+    (!$("#fYakit").value || c.yakit === $("#fYakit").value) &&
+    (!$("#fVites").value || c.vites === $("#fVites").value));
+  const s = $("#fSort").value, big = 1e15;
+  if (s === "fa") list.sort((a, b) => (a.fiyat ?? big) - (b.fiyat ?? big));
+  if (s === "fd") list.sort((a, b) => (b.fiyat ?? -1) - (a.fiyat ?? -1));
+  if (s === "y") list.sort((a, b) => (b.yil ?? 0) - (a.yil ?? 0));
+  if (s === "k") list.sort((a, b) => (a.km ?? big) - (b.km ?? big));
+  $("#count").textContent = list.length + " araç listeleniyor";
+  $("#grid").innerHTML = list.map(cardHtml).join("") || `<p class="count">${tab === "fav" ? "Henüz favori eklemediniz. Araçlardaki ♥ ile ekleyebilirsiniz." : "Aramanıza uygun araç bulunamadı."}</p>`;
+}
+["q", "fMarka", "fYakit", "fVites", "fSort"].forEach(id => $("#" + id).oninput = render);
+$("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; $("#tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); render(); };
+window.onFavChange = () => tab === "fav" ? render() : ($("#favN").textContent = F5.list("f5_fav").length ? `(${F5.list("f5_fav").length})` : "");
+render();
+
+// vade
+let calcTracked = false;
+function calc() {
+  const f = +$("#cFiyat").value || 0, pp = +$("#cPes").value, n = +$("#cVade").value, r = (+$("#cFaiz").value || 0) / 100;
+  const pes = f * pp / 100, kredi = f - pes, ay = aylik(kredi, n, r);
+  $("#lFiyat").textContent = F5.tl(f); $("#lPes").textContent = `%${pp} · ${F5.tl(pes)}`; $("#lVade").textContent = n + " ay";
+  $("#rAy").textContent = F5.tl(ay); $("#rKredi").textContent = F5.tl(kredi); $("#rTop").textContent = F5.tl(ay * n);
+  $("#krediOzet").textContent = `Hesaplamanız: ${F5.tl(f)} araç, ${F5.tl(pes)} peşinat, ${n} ay vade, aylık ${F5.tl(ay)}.`;
+  $("#vadeWa").href = "https://wa.me/905075572866?text=" + encodeURIComponent(`Merhaba, ${F5.tl(f)} araç için ${F5.tl(pes)} peşinat ve ${n} ay vade ile teklif almak istiyorum.`);
+  return { f, pes, n, ay };
+}
+["cFiyat", "cPes", "cVade", "cFaiz"].forEach(id => $("#" + id).addEventListener("input", () => { calc(); if (!calcTracked) { F5.track("vade"); calcTracked = true; } }));
+calc();
+
+// araç seçim listeleri
+satista.forEach(c => { $("#takasSel").add(new Option(F5.title(c), c.id)); $("#krediSel").add(new Option(F5.title(c), c.id)); });
+$("#krediSel").onchange = e => { const c = cars.find(x => x.id == e.target.value); if (c?.fiyat) { $("#cFiyat").value = c.fiyat; calc(); } };
+
+// kredi ön başvuru
+$("#krediForm").onsubmit = async e => {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)), v = calc(), c = cars.find(x => x.id == f["Araç"]);
+  const ok = await F5.talep({ tur: "kredi", ad: f.ad, tel: f.tel, aracId: c?.id ?? null, veri: { "Çalışma": f["Çalışma"], "Gelir": f.Gelir ? F5.tl(+f.Gelir) : "-", "Araç": c ? F5.title(c) : "Karar vermedi", "Fiyat": F5.tl(v.f), "Peşinat": F5.tl(v.pes), "Vade": v.n + " ay", "Aylık": F5.tl(v.ay) } });
+  e.target.outerHTML = ok ? '<div class="ok">✓ Başvurunuz alındı. Kredi uzmanımız kısa süre içinde sizi arayacak.</div>' : '<div class="ok">Bir hata oldu, lütfen bizi arayın.</div>';
+};
+
+// takas / aracını sat
+let fotolar = [];
+$("#takasFoto").onchange = async e => {
+  for (const f of [...e.target.files].slice(0, 6 - fotolar.length)) fotolar.push(await F5.shrink(f));
+  $("#takasThumbs").innerHTML = fotolar.map(f => `<img src="${f}" alt="">`).join("");
+};
+$("#takasForm").onsubmit = async e => {
+  e.preventDefault(); const f = Object.fromEntries(new FormData(e.target)), btn = e.target.querySelector("button");
+  btn.disabled = true; btn.textContent = "Gönderiliyor…";
+  const takas = cars.find(x => x.id == f.Takas); const { ad, tel, Takas, ...veri } = f;
+  if (veri["Beklenen fiyat"]) veri["Beklenen fiyat"] = F5.tl(+veri["Beklenen fiyat"]);
+  veri["Takas aracı"] = takas ? F5.title(takas) : "Yok (sadece satış)";
+  const ok = await F5.talep({ tur: "takas", ad, tel, aracId: takas?.id ?? null, veri, fotolar });
+  e.target.outerHTML = ok ? '<div class="ok">✓ Bilgileriniz alındı! Aynı gün içinde teklifimizle size döneceğiz.</div>' : '<div class="ok">Bir hata oldu, lütfen bizi arayın.</div>';
+};
+
+// mutlu müşteriler (teslimat videoları)
+const teslim = [["7519925569434242322", "Uygun fiyata araç sahibi oldular"], ["7519925194690071816", "Yeni araçları hayırlı olsun"], ["7519498852102065426", "Ford teslimatı"], ["7521831171597126919", "Opel teslimatı"], ["7444145637181951250", "Yeni sahiplerine hayırlı olsun"], ["7437190551411248401", "Aracınız Mardin'e hayırlı olsun"], ["7436823863331179793", "Yeni sahibine hayırlı olsun"], ["7598941339048381717", "Anahtar teslimi"]];
+$("#reviews").innerHTML = teslim.map(([id, t]) => `<a class="rv reveal" href="https://www.tiktok.com/@f5motorss/video/${id}" target="_blank" rel="noopener"><img loading="lazy" src="/media/tiktok/${id}.jpg" alt=""><div><q>${t}</q><small>▶ Teslimat videosunu izle</small></div></a>`).join("");
+
+// animasyon
+const io = new IntersectionObserver(es => es.forEach(e => e.isIntersecting && e.target.classList.add("in")), { threshold: .15 });
+document.querySelectorAll(".reveal").forEach(el => io.observe(el));
+
+// sosyal medya akışı
+Promise.all(["/media/tiktok.json", "/media/instagram.json"].map(u => fetch(u).then(r => r.json()).catch(() => []))).then(([tt, ig]) => {
+  const clean = s => (s || "").replace(/#\S+|@\S+/g, "").trim().slice(0, 70);
+  const a = ig.map(x => ({ u: x.url, img: "/" + x.img, t: x.baslik, k: "Instagram" })), b = tt.map(x => ({ u: x.url, img: "/" + x.img, t: clean(x.desc) || "F5 Motors", k: "TikTok" }));
+  const mix = []; for (let i = 0; i < Math.max(a.length, b.length); i++) { if (b[i]) mix.push(b[i]); if (a[i]) mix.push(a[i]); }
+  $("#feed").innerHTML = mix.map(x => `<a href="${x.u}" target="_blank" rel="noopener"><img loading="lazy" src="${x.img}" alt=""><i>${x.k} ▶</i><span>${x.t}</span></a>`).join("");
+});
+})();
+</script>
+</body>
+</html>

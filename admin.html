@@ -1,0 +1,265 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="robots" content="noindex">
+<title>F5 Motors | Yönetim Paneli</title>
+<link rel="icon" href="/logo-mark.png">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;800;900&display=swap" rel="stylesheet">
+<style>
+:root{--red:#e3262b;--bg:#0b0b0d;--card:#141418;--card2:#1b1b21;--line:#26262e;--mut:#9a9aa6;--green:#22c55e}
+*{box-sizing:border-box;margin:0;padding:0}[hidden]{display:none!important}
+body{font-family:Inter,system-ui,sans-serif;background:var(--bg);color:#f3f3f5}
+a{color:inherit}
+.wrap{width:min(1240px,94%);margin:0 auto;padding:1.5rem 0 4rem}
+header{display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap;margin-bottom:1rem}
+header h1{font-size:1.4rem;font-weight:900}header h1 b{color:var(--red)}
+input,select,button,textarea{font:inherit;background:var(--card2);color:#fff;border:1px solid var(--line);border-radius:10px;padding:.55rem .75rem}
+button{cursor:pointer;font-weight:700}.red{background:var(--red);border-color:var(--red)}.sm{padding:.35rem .6rem;font-size:.8rem}
+nav.tabs{display:flex;gap:.4rem;margin-bottom:1.4rem;flex-wrap:wrap;border-bottom:1px solid var(--line);padding-bottom:.8rem}
+nav.tabs button{background:none;border:0;color:var(--mut);padding:.5rem .9rem;border-radius:999px}
+nav.tabs button.on{background:var(--red);color:#fff}
+.pill{background:#fff;color:#000;border-radius:999px;padding:0 .45rem;font-size:.72rem;margin-left:.3rem}
+.kpis{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:1rem;margin-bottom:1.5rem}
+.kpi{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.1rem}
+.kpi span{color:var(--mut);font-size:.82rem}.kpi b{display:block;font-size:1.9rem;font-weight:900}
+.kpi small{font-size:.78rem;color:var(--mut)}.up{color:var(--green)!important}.down{color:#f87171!important}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:1.3rem;margin-bottom:1.5rem;overflow:auto}
+.box h2{font-size:1.05rem;margin-bottom:1rem;display:flex;justify-content:space-between;align-items:center;gap:1rem;flex-wrap:wrap}
+.cols{display:grid;grid-template-columns:1.4fr 1fr;gap:1.5rem}
+.bars{display:flex;align-items:flex-end;gap:6px;height:200px;padding-top:20px}
+.bar{flex:1;background:var(--red);border-radius:6px 6px 0 0;position:relative;min-height:2px}
+.bar em{position:absolute;top:-18px;left:50%;transform:translateX(-50%);font-size:.7rem;font-style:normal;color:#ddd}
+.lbls{display:flex;gap:6px;margin-top:6px}.lbls span{flex:1;text-align:center;font-size:.65rem;color:var(--mut)}
+table{width:100%;border-collapse:collapse;font-size:.88rem}
+th,td{text-align:left;padding:.6rem;border-bottom:1px solid var(--line);vertical-align:middle}th{color:var(--mut);font-weight:600}
+td img.t{width:54px;height:66px;object-fit:cover;border-radius:8px}
+td input.price{width:130px}
+.meter{height:8px;background:var(--card2);border-radius:9px;overflow:hidden;min-width:80px}.meter i{display:block;height:100%;background:var(--red)}
+form.add{display:grid;grid-template-columns:repeat(auto-fit,minmax(160px,1fr));gap:.6rem}
+#login{max-width:360px;margin:20vh auto;display:grid;gap:.8rem;text-align:center}
+.tag{display:inline-block;font-size:.72rem;font-weight:800;padding:.2rem .55rem;border-radius:999px;letter-spacing:.04em}
+.t-takas{background:#1e3a8a;color:#bfdbfe}.t-kredi{background:#14532d;color:#bbf7d0}.t-alarm{background:#713f12;color:#fde68a}
+.st-yeni{color:#fbbf24}.st-arandı{color:#60a5fa}.st-tamamlandı{color:var(--green)}
+.req{display:grid;gap:.8rem}
+.rq{background:var(--card2);border:1px solid var(--line);border-radius:14px;padding:1rem;display:grid;grid-template-columns:1fr auto;gap:1rem}
+.rq dl{display:grid;grid-template-columns:repeat(auto-fill,minmax(160px,1fr));gap:.3rem .9rem;margin-top:.6rem;font-size:.85rem}
+.rq dt{color:var(--mut);font-size:.72rem}.rq dd{margin:0 0 .3rem}
+.rq .ph{display:flex;gap:.4rem;margin-top:.6rem;flex-wrap:wrap}.rq .ph img{width:70px;height:70px;object-fit:cover;border-radius:8px}
+.rq .act{display:grid;gap:.4rem;align-content:start}
+.sold-row{opacity:.55}
+.alert{background:rgba(251,191,36,.1);border:1px solid rgba(251,191,36,.35);color:#fde68a;border-radius:12px;padding:.8rem 1rem;margin-bottom:1rem;font-size:.88rem}
+@media(max-width:800px){.cols{grid-template-columns:1fr}.rq{grid-template-columns:1fr}}
+@media print{nav.tabs,header div,button,.noprint{display:none!important}body{background:#fff;color:#000}.box,.kpi{background:#fff;border-color:#ccc}.kpi span,.kpi small,th{color:#555}#login{display:none}[data-p]{display:block!important}[data-p]:not([data-p=rapor]){display:none!important}}
+</style>
+</head>
+<body>
+<div id="login">
+  <img src="/logo-mark.png" style="width:90px;margin:0 auto">
+  <h1>Yönetim Paneli</h1>
+  <input type="password" id="pw" placeholder="Şifre">
+  <button class="red" onclick="login()">Giriş</button>
+</div>
+
+<div class="wrap" id="app" hidden>
+  <header>
+    <h1 style="display:flex;align-items:center;gap:.6rem"><img src="/logo-mark.png" style="height:34px"><span><b>F5</b> MOTORS · Panel</span></h1>
+    <div style="display:flex;gap:.5rem;flex-wrap:wrap">
+      <input type="date" id="day">
+      <a href="/" target="_blank"><button>Siteyi aç</button></a>
+      <button onclick="sessionStorage.clear();location.reload()">Çıkış</button>
+    </div>
+  </header>
+
+  <nav class="tabs" id="tabs">
+    <button class="on" data-t="genel">📊 Genel</button>
+    <button data-t="talepler">📥 Talepler <span class="pill" id="newN" hidden></span></button>
+    <button data-t="ilanlar">🚗 İlanlar</button>
+    <button data-t="rapor">📄 Haftalık rapor</button>
+  </nav>
+
+  <!-- GENEL -->
+  <section data-p="genel">
+    <div class="kpis">
+      <div class="kpi"><span>Ziyaret</span><b id="kZ">0</b><small id="kZd"></small></div>
+      <div class="kpi"><span>Araç görüntüleme</span><b id="kA">0</b><small id="kAd"></small></div>
+      <div class="kpi"><span>WhatsApp tıklaması</span><b id="kW">0</b><small id="kWd"></small></div>
+      <div class="kpi"><span>Arama tıklaması</span><b id="kT">0</b></div>
+      <div class="kpi"><span>Vade hesaplama</span><b id="kV">0</b></div>
+      <div class="kpi"><span>Yeni talep (bugün)</span><b id="kR">0</b></div>
+    </div>
+    <div class="cols">
+      <div class="box"><h2>Son 14 gün · ziyaret</h2><div class="bars" id="bars"></div><div class="lbls" id="lbls"></div></div>
+      <div class="box"><h2>Seçili gün en çok bakılan araçlar</h2><table><thead><tr><th>Araç</th><th></th><th>👁</th><th>💬</th></tr></thead><tbody id="top"></tbody></table></div>
+    </div>
+  </section>
+
+  <!-- TALEPLER -->
+  <section data-p="talepler" hidden>
+    <div class="box">
+      <h2>Müşteri talepleri
+        <span style="display:flex;gap:.4rem;flex-wrap:wrap">
+          <select id="fTur"><option value="">Tüm türler</option><option value="takas">Aracını sat / takas</option><option value="kredi">Kredi ön başvuru</option><option value="alarm">Fiyat alarmı</option></select>
+          <select id="fDur"><option value="">Tüm durumlar</option><option>yeni</option><option>arandı</option><option>tamamlandı</option></select>
+        </span>
+      </h2>
+      <div class="req" id="req"></div>
+    </div>
+  </section>
+
+  <!-- İLANLAR -->
+  <section data-p="ilanlar" hidden>
+    <div class="box">
+      <h2>İlanlar <small style="color:var(--mut);font-weight:500">Fiyatı düşürdüğünüzde, o araç için fiyat alarmı kuranlar listelenir.</small></h2>
+      <div id="alarms"></div>
+      <table><thead><tr><th></th><th>Araç</th><th>Fiyat (₺)</th><th>👁 Bugün</th><th>👁 Toplam</th><th>💬 WhatsApp</th><th>🔔</th><th>Durum</th><th></th></tr></thead><tbody id="list"></tbody></table>
+    </div>
+    <div class="box">
+      <h2>Yeni ilan ekle</h2>
+      <form class="add" id="add">
+        <input name="marka" placeholder="Marka" required><input name="model" placeholder="Model" required>
+        <input name="yil" type="number" placeholder="Yıl"><input name="km" type="number" placeholder="Km">
+        <select name="yakit"><option>Benzin</option><option>Dizel</option><option>Hibrit</option><option>Elektrik</option></select>
+        <select name="vites"><option>Otomatik</option><option>Manuel</option></select>
+        <select name="kasa"><option>Sedan</option><option>Hatchback</option><option>SUV</option><option>Coupe</option><option>Station</option><option>Ticari</option></select>
+        <input name="renk" placeholder="Renk"><input name="fiyat" type="number" placeholder="Fiyat (₺)">
+        <input name="img" placeholder="Kapak fotoğrafı yolu/URL" required>
+        <input name="video" placeholder="TikTok video linki">
+        <input name="boya" placeholder="Boya"><input name="degisen" placeholder="Değişen"><input name="tramer" placeholder="Tramer">
+        <input name="aciklama" placeholder="Açıklama" style="grid-column:1/-1">
+        <label style="display:flex;gap:.4rem;align-items:center"><input type="checkbox" name="vitrin"> Vitrin</label>
+        <button class="red">Ekle</button>
+      </form>
+    </div>
+  </section>
+
+  <!-- RAPOR -->
+  <section data-p="rapor" hidden>
+    <div class="box">
+      <h2><span id="rTitle">Haftalık rapor</span><button class="red noprint" onclick="print()">🖨 Yazdır / PDF</button></h2>
+      <div class="kpis" id="rKpi"></div>
+      <div class="cols">
+        <div><h3 style="margin-bottom:.6rem;font-size:.95rem">Günlük ziyaret</h3><table id="rDays"></table></div>
+        <div><h3 style="margin-bottom:.6rem;font-size:.95rem">En çok ilgi gören araçlar</h3><table id="rCars"></table></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<script src="/data.js"></script>
+<script>
+const $ = s => document.querySelector(s);
+const H = () => F5.auth();
+let S = {}, T = [], CARS = [], tab = "genel";
+async function login() {
+  const r = await fetch("/api/login", { method: "POST", headers: { "Content-Type": "application/json" }, body: JSON.stringify({ pw: $("#pw").value }) });
+  if (r.ok) { sessionStorage.f5 = (await r.json()).token; start(); } else alert("Hatalı şifre");
+}
+$("#pw").onkeydown = e => e.key === "Enter" && login();
+if (sessionStorage.f5) start();
+
+function start() {
+  $("#login").hidden = true; $("#app").hidden = false;
+  $("#day").value = F5.today(); $("#day").onchange = draw;
+  $("#tabs").onclick = e => { const b = e.target.closest("button"); if (!b) return; tab = b.dataset.t; $("#tabs").querySelectorAll("button").forEach(x => x.classList.toggle("on", x === b)); document.querySelectorAll("[data-p]").forEach(s => s.hidden = s.dataset.p !== tab); draw(); };
+  $("#fTur").onchange = $("#fDur").onchange = drawReq;
+  draw(); setInterval(() => document.activeElement?.tagName !== "INPUT" && draw(), 15000);
+}
+const shift = (d, n) => { const x = new Date(d); x.setDate(x.getDate() + n); return x.toISOString().slice(0, 10); };
+const sumP = (o, p) => Object.entries(o || {}).filter(([k]) => k.startsWith(p)).reduce((s, [, v]) => s + v, 0);
+const diff = (a, b) => b ? `<span class="${a >= b ? "up" : "down"}">${a >= b ? "▲" : "▼"} %${Math.abs(Math.round((a - b) / b * 100))}</span> düne göre` : "";
+const esc = s => String(s ?? "").replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
+const tel = t => String(t).replace(/\D/g, "").replace(/^0/, "90");
+
+async function draw() {
+  try {
+    [S, T] = await Promise.all([F5.stats(), fetch("/api/talepler", { headers: H() }).then(r => { if (!r.ok) throw 0; return r.json(); })]);
+  } catch { sessionStorage.clear(); return location.reload(); }
+  CARS = await F5.cars();
+  const n = T.filter(t => t.durum === "yeni").length; $("#newN").hidden = !n; $("#newN").textContent = n;
+  ({ genel: drawGenel, talepler: drawReq, ilanlar: drawList, rapor: drawRapor })[tab]();
+}
+
+function drawGenel() {
+  const d = $("#day").value, t = S[d] || {}, y = S[shift(d, -1)] || {};
+  $("#kZ").textContent = t.ziyaret || 0; $("#kZd").innerHTML = diff(t.ziyaret || 0, y.ziyaret);
+  $("#kA").textContent = sumP(t, "arac:"); $("#kAd").innerHTML = diff(sumP(t, "arac:"), sumP(y, "arac:"));
+  $("#kW").textContent = t.whatsapp || 0; $("#kWd").innerHTML = diff(t.whatsapp || 0, y.whatsapp);
+  $("#kV").textContent = t.vade || 0; $("#kT").textContent = t.ara || 0;
+  $("#kR").textContent = T.filter(x => x.tarih.slice(0, 10) === d).length;
+  const days = [...Array(14)].map((_, i) => shift(d, i - 13)), vals = days.map(x => (S[x] || {}).ziyaret || 0), mx = Math.max(1, ...vals);
+  $("#bars").innerHTML = vals.map(v => `<div class="bar" style="height:${v / mx * 100}%"><em>${v || ""}</em></div>`).join("");
+  $("#lbls").innerHTML = days.map(x => `<span>${x.slice(8)}/${x.slice(5, 7)}</span>`).join("");
+  const top = Object.entries(t).filter(([k]) => k.startsWith("arac:")).sort((a, b) => b[1] - a[1]).slice(0, 8), tm = top[0]?.[1] || 1;
+  $("#top").innerHTML = top.map(([k, v]) => { const id = k.slice(5), c = CARS.find(x => x.id == id); return c ? `<tr><td>${c.marka} ${c.model}</td><td style="width:35%"><div class="meter"><i style="width:${v / tm * 100}%"></i></div></td><td><b>${v}</b></td><td>${t["wa:" + id] || 0}</td></tr>` : ""; }).join("") || "<tr><td style='color:var(--mut)'>Bu gün henüz araç görüntülenmedi.</td></tr>";
+}
+
+const TUR = { takas: "Aracını sat / takas", kredi: "Kredi ön başvuru", alarm: "Fiyat alarmı" };
+function drawReq() {
+  const list = T.filter(t => (!$("#fTur").value || t.tur === $("#fTur").value) && (!$("#fDur").value || t.durum === $("#fDur").value));
+  $("#req").innerHTML = list.map(t => {
+    const c = CARS.find(x => x.id === t.aracId);
+    const msg = encodeURIComponent(t.tur === "alarm" && c ? `Merhaba ${t.ad}, F5 Motors'tan yazıyoruz. Takip ettiğiniz ${F5.title(c)} aracının fiyatı ${F5.tl(c.fiyat)} oldu. ${location.origin}${F5.slug(c)}` : `Merhaba ${t.ad}, F5 Motors'tan yazıyoruz. ${TUR[t.tur]} talebiniz için size ulaşıyoruz.`);
+    return `<div class="rq">
+      <div>
+        <span class="tag t-${t.tur}">${TUR[t.tur]}</span> <b>${esc(t.ad)}</b> · <a href="tel:${esc(t.tel)}">${esc(t.tel)}</a>
+        <small style="color:var(--mut)"> · ${new Date(t.tarih).toLocaleString("tr-TR")}</small> · <b class="st-${t.durum}">${t.durum}</b>
+        <dl>${Object.entries(t.veri || {}).map(([k, v]) => `<div><dt>${esc(k)}</dt><dd>${esc(v)}</dd></div>`).join("")}</dl>
+        ${t.fotolar?.length ? `<div class="ph">${t.fotolar.map(f => `<a href="/${f}" target="_blank"><img src="/${f}" alt=""></a>`).join("")}</div>` : ""}
+      </div>
+      <div class="act">
+        <a href="https://wa.me/${tel(t.tel)}?text=${msg}" target="_blank"><button class="red sm" style="width:100%">💬 WhatsApp</button></a>
+        <select class="sm" onchange="setDurum('${t.id}',this.value)">${["yeni", "arandı", "tamamlandı"].map(d => `<option ${d === t.durum ? "selected" : ""}>${d}</option>`).join("")}</select>
+      </div>
+    </div>`;
+  }).join("") || '<p style="color:var(--mut)">Henüz talep yok. Sitedeki "Aracını Sat", "Ön onay al" ve "Fiyatı düşünce haber ver" formlarından gelenler burada görünür.</p>';
+}
+async function setDurum(id, durum) { await fetch("/api/talepler", { method: "PATCH", headers: H(), body: JSON.stringify({ id, durum }) }); draw(); }
+
+function drawList() {
+  const t = S[$("#day").value] || {};
+  const total = (p, id) => Object.values(S).reduce((s, o) => s + (o[p + id] || 0), 0);
+  const alarmsOf = id => T.filter(x => x.tur === "alarm" && x.aracId === id && x.durum !== "tamamlandı");
+  // fiyatı düşen ve alarmı olan araçlar
+  const pend = CARS.filter(c => c.eskiFiyat && c.fiyat < c.eskiFiyat && alarmsOf(c.id).length);
+  $("#alarms").innerHTML = pend.map(c => `<div class="alert">🔔 <b>${F5.title(c)}</b> fiyatı ${F5.tl(c.eskiFiyat)} → ${F5.tl(c.fiyat)} düştü. Haber bekleyen ${alarmsOf(c.id).length} kişi var: ${alarmsOf(c.id).map(a => `<a href="https://wa.me/${tel(a.tel)}?text=${encodeURIComponent(`Merhaba ${a.ad}, F5 Motors'tan yazıyoruz. Takip ettiğiniz ${F5.title(c)} aracının fiyatı ${F5.tl(c.fiyat)} oldu. ${location.origin}${F5.slug(c)}`)}" target="_blank" onclick="setDurum('${a.id}','arandı')"><u>${esc(a.ad)}</u></a>`).join(", ")}</div>`).join("");
+  $("#list").innerHTML = CARS.map(c => `<tr class="${c.satildi ? "sold-row" : ""}">
+    <td><a href="${F5.slug(c)}" target="_blank"><img class="t" src="${c.img}"></a></td>
+    <td><b>${c.marka}</b> ${c.model}<br><small style="color:var(--mut)">${[c.yil, c.km != null && c.km.toLocaleString("tr-TR") + " km"].filter(Boolean).join(" · ")}</small></td>
+    <td><input class="price" type="number" value="${c.fiyat ?? ""}" placeholder="Fiyat yok" onchange="setPrice(${c.id},this.value)">${c.eskiFiyat && c.fiyat < c.eskiFiyat ? `<br><small class="up">▼ ${F5.tl(c.eskiFiyat)}'den düştü</small>` : ""}</td>
+    <td>${t["arac:" + c.id] || 0}</td><td>${total("arac:", c.id)}</td><td><b>${total("wa:", c.id)}</b></td><td>${alarmsOf(c.id).length || ""}</td>
+    <td><button class="sm ${c.satildi ? "" : "red"}" onclick="toggleSold(${c.id})">${c.satildi ? "Satışa geri al" : "Satıldı işaretle"}</button></td>
+    <td><button class="sm" onclick="del(${c.id})">Sil</button></td></tr>`).join("");
+}
+async function update(id, fn) { const list = await F5.cars(), c = list.find(x => x.id === id); fn(c); await F5.saveCars(list); draw(); }
+const setPrice = (id, v) => update(id, c => { const yeni = v ? +v : null; if (c.fiyat && yeni && yeni < c.fiyat) c.eskiFiyat = c.fiyat; else if (yeni && c.eskiFiyat && yeni >= c.eskiFiyat) delete c.eskiFiyat; c.fiyat = yeni; });
+const toggleSold = id => update(id, c => c.satildi = c.satildi ? null : F5.today());
+async function del(id) { if (confirm("İlan silinsin mi?")) { await F5.saveCars((await F5.cars()).filter(c => c.id !== id)); draw(); } }
+$("#add").onsubmit = async e => {
+  e.preventDefault();
+  const f = Object.fromEntries(new FormData(e.target)), list = await F5.cars();
+  const { boya, degisen, tramer, ...r } = f;
+  list.unshift({ ...r, id: Math.max(0, ...list.map(c => c.id)) + 1, yil: f.yil ? +f.yil : null, km: f.km ? +f.km : null, fiyat: f.fiyat ? +f.fiyat : null, vitrin: !!f.vitrin, ekspertiz: { boya, degisen, tramer } });
+  await F5.saveCars(list); e.target.reset(); draw();
+};
+
+function drawRapor() {
+  const end = $("#day").value, days = [...Array(7)].map((_, i) => shift(end, i - 6)), prev = days.map(d => shift(d, -7));
+  const sum = (ds, f) => ds.reduce((s, d) => s + f(S[d] || {}), 0);
+  const m = [["Ziyaret", o => o.ziyaret || 0], ["Araç görüntüleme", o => sumP(o, "arac:")], ["WhatsApp", o => o.whatsapp || 0], ["Arama", o => o.ara || 0], ["Vade hesaplama", o => o.vade || 0]];
+  const inWeek = t => t.tarih.slice(0, 10) >= days[0] && t.tarih.slice(0, 10) <= end, inPrev = t => t.tarih.slice(0, 10) >= prev[0] && t.tarih.slice(0, 10) <= prev[6];
+  const fmt = d => new Date(d).toLocaleDateString("tr-TR", { day: "numeric", month: "long" });
+  $("#rTitle").textContent = `Haftalık rapor · ${fmt(days[0])} – ${fmt(end)}`;
+  const k = (l, a, b) => `<div class="kpi"><span>${l}</span><b>${a}</b><small>${b ? `<span class="${a >= b ? "up" : "down"}">${a >= b ? "▲" : "▼"} %${Math.abs(Math.round((a - b) / b * 100))}</span> önceki haftaya göre` : ""}</small></div>`;
+  $("#rKpi").innerHTML = m.map(([l, f]) => k(l, sum(days, f), sum(prev, f))).join("") +
+    k("Takas talebi", T.filter(t => t.tur === "takas" && inWeek(t)).length, T.filter(t => t.tur === "takas" && inPrev(t)).length) +
+    k("Kredi başvurusu", T.filter(t => t.tur === "kredi" && inWeek(t)).length, T.filter(t => t.tur === "kredi" && inPrev(t)).length) +
+    k("Satılan araç", CARS.filter(c => c.satildi && c.satildi >= days[0] && c.satildi <= end).length);
+  $("#rDays").innerHTML = "<tr><th>Gün</th><th>Ziyaret</th><th>👁</th><th>💬</th></tr>" + days.map(d => { const o = S[d] || {}; return `<tr><td>${new Date(d).toLocaleDateString("tr-TR", { weekday: "short", day: "numeric", month: "short" })}</td><td>${o.ziyaret || 0}</td><td>${sumP(o, "arac:")}</td><td>${o.whatsapp || 0}</td></tr>`; }).join("");
+  const cv = CARS.map(c => ({ c, v: sum(days, o => o["arac:" + c.id] || 0), w: sum(days, o => o["wa:" + c.id] || 0) })).sort((a, b) => b.v - a.v).slice(0, 8);
+  $("#rCars").innerHTML = "<tr><th>Araç</th><th>👁</th><th>💬</th></tr>" + cv.map(x => `<tr><td>${F5.title(x.c)}${x.c.satildi ? " <small>(satıldı)</small>" : ""}</td><td>${x.v}</td><td>${x.w}</td></tr>`).join("");
+}
+</script>
+</body>
+</html>
